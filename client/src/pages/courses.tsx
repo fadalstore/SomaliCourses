@@ -29,7 +29,7 @@ export default function Courses() {
     queryFn: () => {
       const params = new URLSearchParams();
       if (searchQuery) params.append('search', searchQuery);
-      if (selectedCategory) params.append('categoryId', selectedCategory);
+      if (selectedCategory && selectedCategory !== 'all') params.append('categoryId', selectedCategory);
       return fetch(`/api/courses?${params.toString()}`).then(res => res.json());
     },
   });
@@ -39,7 +39,7 @@ export default function Courses() {
   };
 
   const filteredCourses = courses.filter((course: any) => {
-    if (selectedLevel && course.level !== selectedLevel) return false;
+    if (selectedLevel && selectedLevel !== 'all' && course.level !== selectedLevel) return false;
     return true;
   });
 
@@ -66,7 +66,7 @@ export default function Courses() {
     setSortBy('newest');
   };
 
-  const hasActiveFilters = searchQuery || selectedCategory || selectedLevel || sortBy !== 'newest';
+  const hasActiveFilters = searchQuery || (selectedCategory && selectedCategory !== 'all') || (selectedLevel && selectedLevel !== 'all') || sortBy !== 'newest';
 
   if (isLoading) {
     return (
@@ -133,7 +133,7 @@ export default function Courses() {
                 <SelectValue placeholder="All Categories" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Categories</SelectItem>
+                <SelectItem value="all">All Categories</SelectItem>
                 {categories.map((category: any) => (
                   <SelectItem key={category.id} value={category.id}>
                     {category.name}
@@ -147,7 +147,7 @@ export default function Courses() {
                 <SelectValue placeholder="All Levels" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Levels</SelectItem>
+                <SelectItem value="all">All Levels</SelectItem>
                 <SelectItem value="Beginner">Beginner</SelectItem>
                 <SelectItem value="Intermediate">Intermediate</SelectItem>
                 <SelectItem value="Advanced">Advanced</SelectItem>
