@@ -195,7 +195,7 @@ export class DatabaseStorage implements IStorage {
     if (conditions.length > 0) {
       query = query.where(and(...conditions));
     }
-
+    
     query = query.orderBy(desc(courses.createdAt));
 
     if (options.limit) {
